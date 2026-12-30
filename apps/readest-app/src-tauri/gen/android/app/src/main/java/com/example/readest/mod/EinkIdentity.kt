@@ -1,4 +1,4 @@
-package com.bilingify.readest
+package com.example.readest.mod
 
 // Pure e-ink device identity matching.
 //

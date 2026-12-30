@@ -1,4 +1,4 @@
-package com.bilingify.readest
+package com.example.readest.mod
 
 import android.os.Build
 import android.os.Bundle

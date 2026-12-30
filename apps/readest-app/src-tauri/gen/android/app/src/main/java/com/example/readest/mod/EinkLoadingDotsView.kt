@@ -1,4 +1,4 @@
-package com.bilingify.readest
+package com.example.readest.mod
 
 import android.content.Context
 import android.graphics.Canvas
