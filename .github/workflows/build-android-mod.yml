@@ -40,7 +40,7 @@ jobs:
           java-version: '17'
 
       - name: Setup Gradle (with cache)
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
         with:
           cache-read-only: false
 
@@ -68,10 +68,10 @@ jobs:
       - name: Cache Rust build artifacts
         uses: Swatinem/rust-cache@df37377b3192c40600c03a34012e0a8131f55926 # v2
         with:
-          shared-key: android-mod-aarch64-debug-stripped
+          shared-key: android-mod-aarch64-debug-v2
 
       - name: Cache Next.js build
-        uses: actions/cache@v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: apps/readest-app/.next/cache
           key: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('apps/readest-app/src/**') }}
@@ -114,7 +114,7 @@ jobs:
           ls -lh Readest-Mod-arm64-v8a-debug.apk
 
       - name: Publish APK to latest-mod Pre-release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: latest-mod
           name: Readest Mod (Latest arm64-v8a Debug)
