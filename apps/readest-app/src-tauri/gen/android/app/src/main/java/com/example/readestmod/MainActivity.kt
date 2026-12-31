@@ -1,4 +1,4 @@
-package com.example.readest.mod
+package com.example.readestmod
 
 import android.os.Build
 import android.os.Bundle

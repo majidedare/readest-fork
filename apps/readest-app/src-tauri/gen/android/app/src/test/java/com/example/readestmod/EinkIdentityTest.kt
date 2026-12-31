@@ -1,4 +1,4 @@
-package com.example.readest.mod
+package com.example.readestmod
 
 // Mirrors the unit-test table of readest/readest's eink_identity.rs — the
 // Kotlin port must agree with the Rust detection on every case (keep in

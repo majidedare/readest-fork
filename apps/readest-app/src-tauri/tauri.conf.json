@@ -2,7 +2,7 @@
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Readest Mod",
   "mainBinaryName": "readest",
-  "identifier": "com.example.readest.mod",
+  "identifier": "com.example.readestmod",
   "version": "../package.json",
   "build": {
     "frontendDist": "../out",

@@ -17,7 +17,7 @@ val tauriProperties = Properties().apply {
 
 android {
     compileSdk = 36
-    namespace = "com.example.readest.mod"
+    namespace = "com.example.readestmod"
     if (project.findProperty("penFlavor") == "booxPen") {
         // The BOOX Pen SDK and its mmkv dependency both bundle libc++_shared.
         packaging.jniLibs.pickFirsts.add("lib/*/libc++_shared.so")
@@ -47,7 +47,7 @@ android {
                         ?.substringAfter("=")?.trim()?.trim('"', '\'')?.takeIf { it.isNotEmpty() }
                 }
             ?: ""
-        applicationId = "com.example.readest.mod"
+        applicationId = "com.example.readestmod"
         minSdk = 26
         targetSdk = 36
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()
@@ -64,7 +64,7 @@ android {
         // the car meta-data to an inert name: Auto ignores it and Play does not
         // put the submission through Auto review. Nothing else reads it.
         manifestPlaceholders["carAppMetaName"] = if (storeFlavor == "googleplay") {
-            "com.example.readest.mod.androidauto.withheld"
+            "com.example.readestmod.androidauto.withheld"
         } else {
             "com.google.android.gms.car.application"
         }
