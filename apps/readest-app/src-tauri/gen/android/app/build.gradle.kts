@@ -119,6 +119,14 @@ rust {
     rootDirRel = "../../../"
 }
 
+if (System.getenv("SKIP_GRADLE_RUST_BUILD") == "1") {
+    tasks.configureEach {
+        if (name.startsWith("rustBuild") || name.startsWith("cargoBuild")) {
+            enabled = false
+        }
+    }
+}
+
 // AGP's own strip step only drops the .debug_* sections, so the Rust library
 // reached the APK carrying 22MB of symbol tables (.symtab + .strtab) — a
 // quarter of the download. Strip those too, after AGP has run and on the copy

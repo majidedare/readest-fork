@@ -87,6 +87,10 @@ jobs:
       - name: Build arm64-v8a Debug APK
         env:
           NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/28.2.13676358
+          # tauri android build already builds & symlinks libreadestlib.so before invoking Gradle.
+          # Skipping Gradle's duplicate rustBuild task prevents a second full cargo recompile
+          # and avoids clobbering the Cargo cache with mismatched feature flags.
+          SKIP_GRADLE_RUST_BUILD: 1
           # Strip debug symbols and disable DWARF debuginfo so the debug APK stays compact
           # (~40-60 MB instead of ~700 MB) and links/packages/uploads much faster.
           CARGO_PROFILE_DEV_DEBUG: 0
