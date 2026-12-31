@@ -68,7 +68,16 @@ jobs:
       - name: Cache Rust build artifacts
         uses: Swatinem/rust-cache@df37377b3192c40600c03a34012e0a8131f55926 # v2
         with:
-          shared-key: android-mod-aarch64-debug
+          shared-key: android-mod-aarch64-debug-stripped
+
+      - name: Cache Next.js build
+        uses: actions/cache@v4
+        with:
+          path: apps/readest-app/.next/cache
+          key: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('apps/readest-app/src/**') }}
+          restore-keys: |
+            nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+            nextjs-${{ runner.os }}-
 
       - name: Create .env.local for Next.js
         run: |
@@ -78,6 +87,12 @@ jobs:
       - name: Build arm64-v8a Debug APK
         env:
           NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/28.2.13676358
+          # Strip debug symbols and disable DWARF debuginfo so the debug APK stays compact
+          # (~40-60 MB instead of ~700 MB) and links/packages/uploads much faster.
+          CARGO_PROFILE_DEV_DEBUG: 0
+          CARGO_PROFILE_DEV_STRIP: symbols
+          CARGO_PROFILE_DEV_OPT_LEVEL: 1
+          CARGO_PROFILE_DEV_INCREMENTAL: false
         run: |
           set -euo pipefail
           cd apps/readest-app
@@ -92,6 +107,7 @@ jobs:
           test -n "$APK"
           echo "Built APK: $APK"
           cp "$APK" Readest-Mod-arm64-v8a-debug.apk
+          ls -lh Readest-Mod-arm64-v8a-debug.apk
 
       - name: Publish APK to latest-mod Pre-release
         uses: softprops/action-gh-release@v2
